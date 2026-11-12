@@ -612,6 +612,13 @@ cada `.pregunta`. La corrección ignora mayúsculas y espacios sobrantes, pero
 distingue el fallo de tilde del fallo de palabra y lo dice con otro mensaje y otro
 color. `practica/ejemplo.html` sirve de plantilla.
 
+**`de-a-por-rutina.html` no usa `actividad.js`**, y es a propósito. Añadida el 12 de
+noviembre de 2026 (A1, de / a / por / del con la hora y los momentos del día). En
+«por la mañana / la noche» solo vale *por*, aunque en el Río de la Plata se diga
+«a la noche»: lo decidió Lorena el mismo día. Los huecos son desplegables, hay frases con dos y tres huecos —el motor común solo tiene un aviso
+por pregunta— y cada fallo explica la regla que toca, que va en el `data-regla` del
+hueco. Los dibujos son emojis, como en `el-o-la.html`: no cargan nada de terceros.
+
 ## Iconos
 
 Los seis iconos de `clases.html` van en línea en el HTML, con `stroke="currentColor"`

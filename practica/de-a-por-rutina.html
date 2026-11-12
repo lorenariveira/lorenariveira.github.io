@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>De, a, por: la rutina — Práctica</title>
+
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+  /* Usa los estilos comunes de las actividades de huecos (.quiz, .pregunta,
+     .hueco…) y añade el dibujo al lado de cada frase. */
+  /* Con display: grid el <li> pierde el número, así que sobra su sangría. */
+  .preguntas { padding-left: 0; list-style: none; }
+
+  .pregunta--dibujo {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr;
+    gap: .25rem 1rem;
+    align-items: center;
+  }
+
+  .dibujo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    margin: 0;
+    grid-row: span 2;
+    align-self: start;
+  }
+  .dibujo__imagen {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background: var(--crema-alt);
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .dibujo figcaption {
+    font-size: .75rem;
+    font-weight: 500;
+    color: var(--tinta-suave);
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .pregunta--dibujo .pregunta__texto { font-size: 1.05rem; }
+  .pregunta--dibujo .pregunta__aviso { grid-column: 2; }
+  .pregunta__aviso span { display: block; }
+
+  /* Un desplegable no necesita el ancho de un hueco de escribir. */
+  select.hueco { width: auto; min-width: 4.5rem; cursor: pointer; }
+
+  .reglas {
+    max-width: 44rem;
+    margin: 0 auto 1.5rem;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: .9rem 1.25rem;
+  }
+  .reglas summary { cursor: pointer; font-weight: 600; color: var(--terracota-o); }
+  .reglas ul { margin: .75rem 0 .25rem; padding-left: 1.2rem; line-height: 1.7; }
+
+  @media (max-width: 26rem) {
+    .pregunta--dibujo { grid-template-columns: 3.75rem 1fr; gap: .25rem .75rem; }
+    .dibujo__imagen { width: 3.25rem; height: 3.25rem; font-size: 1.7rem; }
+    .pregunta--dibujo .pregunta__texto { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__inner">
+    <a class="marca" href="index.html">Práctica<span>Lorena Riveira</span></a>
+    <nav class="nav" aria-label="Navegación">
+      <a href="index.html">Todas las actividades</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="portada portada--simple">
+    <div class="contenedor">
+      <div class="portada__texto">
+        <h1>De, a, por: mi rutina</h1>
+        <p class="portada__entradilla">Completa cada frase con <strong>de</strong>, <strong>a</strong>, <strong>por</strong> o <strong>del</strong>. Nivel A1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--alt">
+    <div class="contenedor">
+
+      <details class="reglas">
+        <summary>Ver las reglas</summary>
+        <ul>
+          <li><strong>a</strong> + la hora: <em>a la una, a las siete</em>.</li>
+          <li><strong>de</strong> … <strong>a</strong> …, el principio y el final: <em>de nueve a cinco, de lunes a viernes</em>.</li>
+          <li><strong>de</strong> + el momento del día, cuando dices la hora: <em>las tres de la tarde</em>.</li>
+          <li><strong>por</strong> + el momento del día, cuando no dices la hora: <em>por la mañana, por la noche</em>.</li>
+          <li><strong>de</strong> + <strong>el</strong> = <strong>del</strong>: <em>las doce del mediodía, salgo del trabajo</em>.</li>
+        </ul>
+      </details>
+
+      <form class="quiz" id="quiz" novalidate>
+        <ol class="preguntas">
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">⏰</span><figcaption>despertarse</figcaption></figure>
+            <p class="pregunta__texto">Me despierto <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 1, primer hueco"></select> las siete <select class="hueco" data-respuesta="de" data-regla="con-hora" aria-label="Frase 1, segundo hueco"></select> la mañana.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🛏️</span><figcaption>levantarse</figcaption></figure>
+            <p class="pregunta__texto">Me levanto <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 2"></select> las siete y cuarto.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🪒</span><figcaption>afeitarse</figcaption></figure>
+            <p class="pregunta__texto">Mi hermano se afeita <select class="hueco" data-respuesta="por" data-regla="sin-hora" aria-label="Frase 3"></select> la mañana.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">👕</span><figcaption>vestirse</figcaption></figure>
+            <p class="pregunta__texto">Me visto <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 4"></select> las siete y media.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">☕</span><figcaption>desayunar</figcaption></figure>
+            <p class="pregunta__texto">Desayuno <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 5"></select> las ocho menos cuarto.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">💻</span><figcaption>trabajar</figcaption></figure>
+            <p class="pregunta__texto">Trabajo <select class="hueco" data-respuesta="de" data-regla="intervalo" aria-label="Frase 6, primer hueco"></select> nueve <select class="hueco" data-respuesta="a" data-regla="intervalo" aria-label="Frase 6, segundo hueco"></select> cinco.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🏢</span><figcaption>ir a la oficina</figcaption></figure>
+            <p class="pregunta__texto">Voy a la oficina <select class="hueco" data-respuesta="de" data-regla="intervalo" aria-label="Frase 7, primer hueco"></select> lunes <select class="hueco" data-respuesta="a" data-regla="intervalo" aria-label="Frase 7, segundo hueco"></select> viernes.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🚶</span><figcaption>salir a pasear</figcaption></figure>
+            <p class="pregunta__texto">Salgo a pasear <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 8, primer hueco"></select> las doce <select class="hueco" data-respuesta="del" data-regla="del" aria-label="Frase 8, segundo hueco"></select> mediodía.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🍽️</span><figcaption>comer</figcaption></figure>
+            <p class="pregunta__texto">Como <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 9"></select> la una y media.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🕒</span><figcaption>¿qué hora es?</figcaption></figure>
+            <p class="pregunta__texto">—¿Qué hora es?<br>—Son las tres <select class="hueco" data-respuesta="de" data-regla="con-hora" aria-label="Frase 10"></select> la tarde.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🏃</span><figcaption>salir del trabajo</figcaption></figure>
+            <p class="pregunta__texto">Salgo <select class="hueco" data-respuesta="del" data-regla="del" aria-label="Frase 11, primer hueco"></select> trabajo <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 11, segundo hueco"></select> las cinco <select class="hueco" data-respuesta="de" data-regla="con-hora" aria-label="Frase 11, tercer hueco"></select> la tarde.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🏋️</span><figcaption>ir al gimnasio</figcaption></figure>
+            <p class="pregunta__texto">Voy al gimnasio <select class="hueco" data-respuesta="de" data-regla="intervalo" aria-label="Frase 12, primer hueco"></select> seis <select class="hueco" data-respuesta="a" data-regla="intervalo" aria-label="Frase 12, segundo hueco"></select> siete <select class="hueco" data-respuesta="de" data-regla="con-hora" aria-label="Frase 12, tercer hueco"></select> la tarde.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🍝</span><figcaption>cenar</figcaption></figure>
+            <p class="pregunta__texto">Ceno <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 13, primer hueco"></select> las nueve <select class="hueco" data-respuesta="de" data-regla="con-hora" aria-label="Frase 13, segundo hueco"></select> la noche.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🚿</span><figcaption>ducharse</figcaption></figure>
+            <p class="pregunta__texto">Me ducho <select class="hueco" data-respuesta="por" data-regla="sin-hora" aria-label="Frase 14"></select> la noche, antes de dormir.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">🛌</span><figcaption>acostarse</figcaption></figure>
+            <p class="pregunta__texto">Me acuesto <select class="hueco" data-respuesta="a" data-regla="hora" aria-label="Frase 15"></select> las once y media.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+          <li class="pregunta pregunta--dibujo">
+            <figure class="dibujo"><span class="dibujo__imagen" aria-hidden="true">😴</span><figcaption>dormir</figcaption></figure>
+            <p class="pregunta__texto">Duermo <select class="hueco" data-respuesta="por" data-regla="sin-hora" aria-label="Frase 16"></select> la noche.</p>
+            <p class="pregunta__aviso" data-aviso aria-live="polite"></p>
+          </li>
+
+        </ol>
+
+        <div class="quiz__acciones">
+          <button class="boton" type="submit">Corregir</button>
+          <button class="boton boton--fantasma" type="button" data-reiniciar>Volver a empezar</button>
+        </div>
+
+        <p class="quiz__resultado" data-resultado aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__inner">
+    <div><p>© 2020–2026 Lorena Riveira</p></div>
+  </div>
+</footer>
+
+<script>
+/* No usa actividad.js: aquí hay frases con dos o tres huecos, y cada fallo
+   explica la regla que toca, no solo la respuesta. La regla de cada hueco va
+   en su data-regla. */
+const reglas = {
+  'hora':      '<strong>a</strong> + la hora: <em>a la una, a las siete</em>.',
+  'intervalo': 'El principio y el final van con <strong>de</strong> … <strong>a</strong> …: <em>de nueve a cinco</em>.',
+  'con-hora':  'Con la hora, el momento del día va con <strong>de</strong>: <em>las tres de la tarde</em>.',
+  'sin-hora':  'Sin hora, el momento del día va con <strong>por</strong>: <em>por la mañana, por la noche</em>.',
+  'del':       '<strong>de</strong> + <strong>el</strong> se escribe <strong>del</strong>: <em>del mediodía, del trabajo</em>.',
+};
+const opciones = ['de', 'a', 'por', 'del'];
+
+const quiz = document.getElementById('quiz');
+const huecos = Array.from(quiz.querySelectorAll('select.hueco'));
+const preguntas = Array.from(quiz.querySelectorAll('.pregunta'));
+const resultado = quiz.querySelector('[data-resultado]');
+
+// Las opciones se escriben aquí para no repetirlas en cada hueco del HTML.
+huecos.forEach((hueco) => {
+  hueco.innerHTML = '<option value="">…</option>' +
+    opciones.map((o) => `<option value="${o}">${o}</option>`).join('');
+});
+
+function limpiar(hueco) {
+  hueco.classList.remove('es-bien', 'es-mal');
+  hueco.removeAttribute('aria-invalid');
+}
+
+quiz.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let aciertos = 0;
+
+  preguntas.forEach((pregunta) => {
+    const aviso = pregunta.querySelector('[data-aviso]');
+    const propios = Array.from(pregunta.querySelectorAll('select.hueco'));
+    const fallos = [];
+    let vacios = 0;
+
+    propios.forEach((hueco) => {
+      limpiar(hueco);
+      const bien = hueco.value === hueco.dataset.respuesta;
+      if (bien) aciertos++;
+      else if (!hueco.value) vacios++;
+      else fallos.push(hueco);
+      hueco.classList.add(bien ? 'es-bien' : 'es-mal');
+      hueco.setAttribute('aria-invalid', String(!bien));
+    });
+
+    if (!fallos.length && !vacios) {
+      aviso.textContent = '¡Correcto!';
+      aviso.dataset.estado = 'bien';
+      return;
+    }
+
+    // Una sola explicación por regla, aunque la frase falle dos veces en la misma.
+    const vistas = new Set(fallos.map((h) => h.dataset.regla));
+    const lineas = [...vistas].map((r) => `<span>${reglas[r]}</span>`);
+    if (vacios) lineas.push(`<span>${vacios === propios.length && propios.length === 1 ? 'Te falta esta.' : 'Te falta algún hueco.'}</span>`);
+    aviso.innerHTML = lineas.join('');
+    aviso.dataset.estado = fallos.length ? 'mal' : 'vacio';
+  });
+
+  const total = huecos.length;
+  resultado.textContent = aciertos === total
+    ? `¡Todas bien! ${aciertos} de ${total}.`
+    : `${aciertos} de ${total} correctas.`;
+  resultado.dataset.estado = aciertos === total ? 'bien' : 'parcial';
+});
+
+quiz.querySelector('[data-reiniciar]').addEventListener('click', () => {
+  huecos.forEach((hueco) => { hueco.value = ''; limpiar(hueco); });
+  preguntas.forEach((p) => {
+    const aviso = p.querySelector('[data-aviso]');
+    aviso.textContent = '';
+    delete aviso.dataset.estado;
+  });
+  resultado.textContent = '';
+  delete resultado.dataset.estado;
+  huecos[0].focus();
+});
+</script>
+</body>
+</html>
