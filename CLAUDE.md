@@ -623,8 +623,10 @@ hueco. Los dibujos son emojis, como en `el-o-la.html`: no cargan nada de tercero
 escrita. Pedida por Lorena el 17 de noviembre de 2026, a la manera de los *story
 dice*: nueve dados, uno por categoría, y con lo que sale el estudiante cuenta un
 viaje con el pretérito indefinido y el perfecto. **Las nueve categorías y su orden
-son de Lorena**; las ocho caras de cada dado y el texto de «¿Cómo se juega?» son
-borrador mío, pendientes de que ella los revise. Las caras están en el objeto
+son de Lorena**. Las ocho caras de cada dado y el texto de «¿Cómo se juega?» los
+escribí yo y Lorena los dio por buenos el mismo día, después de pedir más destinos
+latinoamericanos: Nueva York, Marruecos y Roma se cambiaron por Buenos Aires, Ciudad
+de México y la Patagonia, y «los Andes» por Machu Picchu. Las caras están en el objeto
 `categorias` del propio archivo. Tocar un dado lo vuelve a tirar solo a él, y nunca
 repite la cara que tenía. Por debajo de 24rem la rejilla pasa de tres columnas a
 dos: a 320 px «DESCUBRIMIENTOS» y «atracciones» no caben en un tercio.
