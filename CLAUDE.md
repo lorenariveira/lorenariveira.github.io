@@ -619,6 +619,16 @@ noviembre de 2026 (A1, de / a / por / del con la hora y los momentos del día). 
 por pregunta— y cada fallo explica la regla que toca, que va en el `data-regla` del
 hueco. Los dibujos son emojis, como en `el-o-la.html`: no cargan nada de terceros.
 
+**`dados-de-viaje.html` no corrige nada**: es una actividad de expresión oral o
+escrita. Pedida por Lorena el 17 de noviembre de 2026, a la manera de los *story
+dice*: nueve dados, uno por categoría, y con lo que sale el estudiante cuenta un
+viaje con el pretérito indefinido y el perfecto. **Las nueve categorías y su orden
+son de Lorena**; las ocho caras de cada dado y el texto de «¿Cómo se juega?» son
+borrador mío, pendientes de que ella los revise. Las caras están en el objeto
+`categorias` del propio archivo. Tocar un dado lo vuelve a tirar solo a él, y nunca
+repite la cara que tenía. Por debajo de 24rem la rejilla pasa de tres columnas a
+dos: a 320 px «DESCUBRIMIENTOS» y «atracciones» no caben en un tercio.
+
 ## Iconos
 
 Los seis iconos de `clases.html` van en línea en el HTML, con `stroke="currentColor"`

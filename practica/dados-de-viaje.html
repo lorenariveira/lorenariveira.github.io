@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dados de viaje — Práctica</title>
+
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+  .reglas {
+    max-width: 48rem;
+    margin: 0 auto 1.5rem;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: .9rem 1.25rem;
+  }
+  .reglas summary { cursor: pointer; font-weight: 600; color: var(--terracota-o); }
+  .reglas ul { margin: .75rem 0 .25rem; padding-left: 1.2rem; line-height: 1.7; }
+  .reglas p { margin: .75rem 0 .25rem; }
+
+  .tirada { max-width: 48rem; margin-inline: auto; }
+  .tirada__acciones { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+  .tirada__acciones .boton { font-size: 1.05rem; padding: .85rem 1.75rem; cursor: pointer; }
+
+  .dados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Cada dado es un botón: tocarlo vuelve a tirar solo ese. */
+  .dado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem;
+    width: 100%;
+    height: 100%;
+    min-height: 9.5rem;
+    padding: .9rem .6rem .8rem;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .dado:hover { border-color: var(--terracota); transform: translateY(-2px); }
+  .dado:focus-visible { outline: 3px solid var(--terracota); outline-offset: 2px; }
+
+  .dado__categoria {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+  .dado__cara {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 12px;
+    background: var(--crema-alt);
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+  .dado__texto {
+    font-family: var(--display);
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  .dado.sin-tirar .dado__texto { color: var(--tinta-suave); }
+
+  .dado.rodando .dado__cara { animation: rodar .5s ease-in-out; }
+  @keyframes rodar {
+    0%   { transform: rotate(0) scale(1); }
+    30%  { transform: rotate(-18deg) scale(.9); }
+    60%  { transform: rotate(14deg) scale(1.08); }
+    100% { transform: rotate(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dado, .dado.rodando .dado__cara { transition: none; animation: none; }
+  }
+
+  .tirada__pista {
+    text-align: center;
+    font-size: .9rem;
+    color: var(--tinta-suave);
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 30rem) {
+    .dados { gap: .5rem; }
+    .dado { min-height: 8.5rem; padding: .7rem .35rem; }
+    .dado__categoria { font-size: .62rem; letter-spacing: .03em; }
+    .dado__cara { width: 2.9rem; height: 2.9rem; font-size: 1.6rem; }
+    .dado__texto { font-size: .9rem; }
+  }
+  /* A tres columnas, «DESCUBRIMIENTOS» y «atracciones» no caben en 320 px. */
+  @media (max-width: 24rem) {
+    .dados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__inner">
+    <a class="marca" href="index.html">Práctica<span>Lorena Riveira</span></a>
+    <nav class="nav" aria-label="Navegación">
+      <a href="index.html">Todas las actividades</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="portada portada--simple">
+    <div class="contenedor">
+      <div class="portada__texto">
+        <h1>Dados de viaje</h1>
+        <p class="portada__entradilla">Tira los dados y cuenta la historia de tu viaje con el <strong>pretérito indefinido</strong> y el <strong>pretérito perfecto</strong>. Nivel A2–B1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--alt">
+    <div class="contenedor">
+
+      <details class="reglas">
+        <summary>¿Cómo se juega?</summary>
+        <ul>
+          <li>Pulsa <strong>Tirar los dados</strong>: cada dado te da una cosa de tu viaje.</li>
+          <li>Si no te gusta un dado, tócalo y se tira solo ese.</li>
+          <li>Cuenta la historia en voz alta o escríbela, usando todos los dados.</li>
+        </ul>
+        <p><strong>¿Indefinido o perfecto?</strong></p>
+        <ul>
+          <li><strong>Pretérito indefinido</strong> para un tiempo terminado: <em>el verano pasado, en 2019, hace dos años, ayer</em>.<br>
+            <em>El verano pasado <strong>fui</strong> a Roma y <strong>comí</strong> pizza todos los días.</em></li>
+          <li><strong>Pretérito perfecto</strong> para un tiempo que no ha terminado o sin fecha: <em>este año, este verano, esta semana, ya, nunca, alguna vez</em>.<br>
+            <em>Este año <strong>he ido</strong> a Islandia y <strong>he visto</strong> un volcán.</em></li>
+        </ul>
+      </details>
+
+      <div class="tirada">
+        <div class="tirada__acciones">
+          <button class="boton" type="button" id="tirar">🎲 Tirar los dados</button>
+        </div>
+
+        <noscript><p class="tirada__pista">Para tirar los dados hace falta activar JavaScript.</p></noscript>
+
+        <ul class="dados" id="dados"></ul>
+
+        <p class="tirada__pista">Toca un dado para tirarlo otra vez.</p>
+        <p class="oculto" id="anuncio" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__inner">
+    <div><p>© 2020–2026 Lorena Riveira</p></div>
+  </div>
+</footer>
+
+<script>
+/* Cada categoría es un dado con sus caras. El emoji es solo decoración:
+   el lector de pantalla lee la categoría y el texto. */
+const categorias = [
+  { nombre: 'Destino', icono: '🧭', caras: [
+    ['🗼', 'París'], ['🏝️', 'una isla del Caribe'], ['🏔️', 'Machu Picchu'], ['💃', 'Buenos Aires'],
+    ['🏯', 'Japón'], ['🌵', 'Ciudad de México'], ['🌋', 'Islandia'], ['🐧', 'la Patagonia'],
+  ]},
+  { nombre: 'Clima', icono: '🌤️', caras: [
+    ['☀️', 'mucho calor'], ['🌧️', 'lluvia todos los días'], ['❄️', 'nieve'], ['💨', 'mucho viento'],
+    ['⛈️', 'una tormenta'], ['😎', 'sol y buen tiempo'], ['🌫️', 'niebla'], ['🥶', 'un frío horrible'],
+  ]},
+  { nombre: 'Duración', icono: '⏳', caras: [
+    ['🌙', 'un fin de semana'], ['📅', 'tres días'], ['🗓️', 'una semana'], ['📆', 'diez días'],
+    ['🗓️', 'dos semanas'], ['🌕', 'un mes'], ['☀️', 'un solo día'], ['🌍', 'tres meses'],
+  ]},
+  { nombre: 'Alojamiento', icono: '🛏️', caras: [
+    ['🏨', 'un hotel de lujo'], ['⛺', 'una tienda de campaña'], ['🎒', 'un albergue juvenil'], ['🏡', 'la casa de unos amigos'],
+    ['🚐', 'una autocaravana'], ['🌲', 'una cabaña en el bosque'], ['🏰', 'un castillo'], ['🛋️', 'el sofá de un desconocido'],
+  ]},
+  { nombre: 'Gastronomía', icono: '🍽️', caras: [
+    ['🦐', 'marisco'], ['🌮', 'comida callejera'], ['🍣', 'sushi'], ['🍕', 'pizza'],
+    ['🌶️', 'un plato muy picante'], ['🦗', 'insectos fritos'], ['🍰', 'dulces típicos'], ['🥗', 'comida vegetariana'],
+  ]},
+  { nombre: 'Atracciones turísticas', icono: '📸', caras: [
+    ['🖼️', 'un museo'], ['🏰', 'un castillo medieval'], ['🎢', 'un parque de atracciones'], ['🏖️', 'la playa'],
+    ['🌳', 'un parque nacional'], ['🎭', 'un espectáculo'], ['🛍️', 'un mercado'], ['⛪', 'una catedral'],
+  ]},
+  { nombre: 'Acompañantes', icono: '👥', caras: [
+    ['👨‍👩‍👧', 'mi familia'], ['🧍', 'solo o sola'], ['💑', 'mi pareja'], ['🧑‍🤝‍🧑', 'mis amigos'],
+    ['🐕', 'mi perro'], ['👵', 'mi abuela'], ['💼', 'mis compañeros de trabajo'], ['🚌', 'un grupo de desconocidos'],
+  ]},
+  { nombre: 'Medio de transporte', icono: '🧳', caras: [
+    ['✈️', 'en avión'], ['🚆', 'en tren'], ['🚗', 'en coche'], ['🚌', 'en autobús'],
+    ['🚲', 'en bicicleta'], ['⛵', 'en barco'], ['🏍️', 'en moto'], ['🐫', 'en camello'],
+  ]},
+  { nombre: 'Personas o descubrimientos', icono: '✨', caras: [
+    ['🎸', 'un músico famoso'], ['🗺️', 'un mapa antiguo'], ['🔮', 'una adivina'], ['🐬', 'delfines'],
+    ['💘', 'el amor de mi vida'], ['💰', 'un tesoro'], ['👮', 'un policía muy simpático'], ['🍷', 'una bodega secreta'],
+  ]},
+];
+
+const lista = document.getElementById('dados');
+const anuncio = document.getElementById('anuncio');
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// El estado de cada dado: el índice de la cara que enseña, o -1 si aún no se tiró.
+const actuales = categorias.map(() => -1);
+
+const botones = categorias.map((cat, i) => {
+  const li = document.createElement('li');
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'dado sin-tirar';
+  boton.innerHTML =
+    `<span class="dado__categoria">${cat.nombre}</span>` +
+    `<span class="dado__cara" aria-hidden="true">${cat.icono}</span>` +
+    `<span class="dado__texto">?</span>`;
+  boton.addEventListener('click', () => {
+    tirar(i);
+    anuncio.textContent = `${cat.nombre}: ${cat.caras[actuales[i]][1]}.`;
+  });
+  li.append(boton);
+  lista.append(li);
+  return boton;
+});
+botones.forEach((_, i) => pintar(i));
+
+function pintar(i) {
+  const cat = categorias[i];
+  const boton = botones[i];
+  const n = actuales[i];
+  const texto = n < 0 ? '?' : cat.caras[n][1];
+  boton.querySelector('.dado__texto').textContent = texto;
+  boton.querySelector('.dado__cara').textContent = n < 0 ? cat.icono : cat.caras[n][0];
+  boton.setAttribute('aria-label', n < 0
+    ? `${cat.nombre}: sin tirar. Toca para tirar.`
+    : `${cat.nombre}: ${texto}. Toca para tirar otra vez.`);
+}
+
+// Nunca repite la cara que ya había: si no, a veces parece que no ha pasado nada.
+function tirar(i) {
+  const total = categorias[i].caras.length;
+  let n;
+  do { n = Math.floor(Math.random() * total); } while (n === actuales[i]);
+  actuales[i] = n;
+
+  const boton = botones[i];
+  boton.classList.remove('sin-tirar');
+  if (!sinMovimiento) {
+    boton.classList.remove('rodando');
+    void boton.offsetWidth; // reinicia la animación si se toca dos veces seguidas
+    boton.classList.add('rodando');
+  }
+  pintar(i);
+}
+
+lista.addEventListener('animationend', (e) => {
+  e.target.closest('.dado')?.classList.remove('rodando');
+});
+
+document.getElementById('tirar').addEventListener('click', () => {
+  categorias.forEach((_, i) => tirar(i));
+  anuncio.textContent = categorias
+    .map((cat, i) => `${cat.nombre}: ${cat.caras[actuales[i]][1]}`)
+    .join('. ') + '.';
+});
+</script>
+</body>
+</html>
