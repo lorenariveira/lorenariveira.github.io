@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comidas de España — Práctica</title>
+
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+  /* Variables del archivo original con los valores del sitio. El verde y el
+     rojo de corrección se quedan: dicen si una respuesta está bien o mal. */
+  :root {
+    --bg: #fff;
+    --paper: var(--crema);
+    --ink: var(--tinta);
+    --mute: var(--tinta-suave);
+    --or: var(--terracota);
+    --red: var(--terracota-o);
+    --line: var(--borde);
+    --ok: #1d7a3a;
+    --okbg: #e6f5ea;
+    --bad: #b3261e;
+    --badbg: #fdeceb;
+  }
+
+  .hoja { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+
+  /* Los anuncios eran escaneos del libro; ahora son HTML con el mismo texto,
+     para no publicar páginas de SGEL en un repositorio público. */
+  .anuncios { position: sticky; top: 16px; }
+  .ads { max-height: calc(100vh - 32px); overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 4px; }
+  .anuncio { border-radius: 10px; padding: 14px 14px 12px; box-shadow: 0 2px 10px rgb(0 0 0 / .12); line-height: 1.35; font-size: .88rem; display: flex; flex-direction: column; gap: 6px; }
+  .anuncio h3 { font-family: var(--display); font-size: 1.35rem; line-height: 1.05; margin: 0; color: inherit; }
+  .anuncio .tipo { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; margin: 0; }
+  .anuncio p { margin: 0; }
+  .anuncio ul { margin: 0; padding-left: 1.1em; }
+  .anuncio .dibujo { font-size: 2rem; line-height: 1; margin: 2px 0; }
+  .anuncio .sello { align-self: flex-start; font-weight: 700; border-radius: 999px; padding: 3px 10px; font-size: .82rem; }
+  .anuncio .dir { margin-top: auto; padding-top: 6px; font-size: .8rem; opacity: .9; }
+  .anuncio .destacar { font-weight: 700; }
+
+  .ad-llama { background: #f7c72c; color: #4a2a10; }
+  .ad-estancia { background: #fff; color: #2f3a22; border-top: 6px solid #4f8a2a; }
+  .ad-estancia h3 { color: #3f7a1f; }
+  .ad-estancia .sello { background: #8dc63f; color: #1f3510; }
+  .ad-vida { background: #fff; color: #23401f; border-bottom: 6px solid #2f6b2a; }
+  .ad-vida h3 { color: #2f6b2a; font-style: italic; }
+  .ad-alpujarra { background: #cdeaf5; color: #1d3440; }
+  .ad-alpujarra h3 { font-style: italic; }
+  .ad-padel { background: #8e1a12; color: #fff; }
+  .ad-pepe { background: #fff; color: #1f2f8a; border: 2px solid #1f2f8a; }
+  .ad-pepe .sello { background: #111; color: #fff; }
+
+  .hint { font-size: 14px; color: var(--mute); margin: 0 0 6px; display: none; }
+  .lead { margin: 0 0 6px; font-size: 1.1rem; } .lead b { color: var(--red); }
+  .note { color: var(--mute); font-size: 15px; margin: 0 0 18px; }
+  #qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .q { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radio); padding: 14px 16px; }
+  .q p { margin: 0 0 10px; } .q p .n { color: var(--or); font-weight: 600; margin-right: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { appearance: none; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 500; border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+  .chip:hover { border-color: var(--or); } .chip:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+  .chip[aria-pressed=true] { background: var(--or); border-color: var(--or); color: #fff; }
+  .done .chip { cursor: default; }
+  .chip.right { background: var(--okbg); border-color: var(--ok); color: var(--ok); }
+  .chip.wrong { background: var(--badbg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+  .chip.missed { border-style: dashed; border-color: var(--ok); color: var(--ok); }
+  .q.ok { border-color: var(--ok); } .q.ko { border-color: var(--bad); }
+  .fb { margin-top: 10px; font-size: 15px; display: none; } .done .fb { display: block; }
+  .tag { display: inline-block; font-weight: 700; font-size: 14px; padding: 2px 9px; border-radius: 4px; margin-right: 6px; }
+  .ok .tag { background: var(--ok); color: #fff; } .ko .tag { background: var(--bad); color: #fff; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+  .bar .boton { cursor: pointer; font-family: inherit; }
+  .bar .boton[hidden] { display: none; } /* .boton es inline-flex y taparía el hidden */
+  .warn { color: var(--bad); font-size: 15px; }
+  .score { display: none; margin-top: 20px; background: var(--bg); border: 2px solid var(--or); border-radius: var(--radio); padding: 18px 20px; }
+  .score.show { display: block; animation: pop .35s ease-out; }
+  .score .big { font: 600 clamp(40px, 7vw, 60px)/1 var(--display); color: var(--red); }
+  .score p { margin: 6px 0 0; }
+  .meter { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; margin-top: 12px; } .meter i { display: block; height: 100%; background: var(--or); width: 0; transition: width .6s; }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .score.show { animation: none; } .meter i { transition: none; } }
+  .cite { font-size: 14px; color: var(--mute); margin: 2rem 0 0; }
+
+  @media (max-width: 860px) {
+    .hoja { grid-template-columns: minmax(0, 1fr); }
+    .anuncios { position: static; }
+    .ads { max-height: none; overflow: visible; }
+  }
+  /* En el móvil, los anuncios en fila que se desliza, como en el original. */
+  @media (max-width: 600px) {
+    .ads { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .anuncio { flex: 0 0 78%; scroll-snap-align: start; }
+    .hint { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__inner">
+    <a class="marca" href="index.html">Práctica<span>Lorena Riveira</span></a>
+    <nav class="nav" aria-label="Navegación">
+      <a href="index.html">Todas las actividades</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="portada portada--simple">
+    <div class="contenedor">
+      <div class="portada__texto">
+        <h1>Comidas de España</h1>
+        <p class="portada__entradilla">Comidas de España y Latinoamérica: lee seis anuncios de restaurantes y contesta a diez preguntas. Nivel A1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--alt">
+    <div class="contenedor hoja">
+
+      <div class="anuncios">
+      <p class="hint">Desliza para ver los seis anuncios.</p>
+      <section class="ads" aria-label="Anuncios de restaurantes">
+
+        <article class="anuncio ad-llama">
+          <p class="tipo">Restaurante peruano</p>
+          <h3>La Llama</h3>
+          <p>Probablemente la mejor comida peruana en Madrid</p>
+          <p class="dibujo" aria-hidden="true">🦙</p>
+          <p>Sabrosos platos peruanos</p>
+          <p class="dir">San Francisco, 12 (Detrás Hotel Sol) · Metro Sol · Madrid</p>
+        </article>
+
+        <article class="anuncio ad-estancia">
+          <h3>La Estancia</h3>
+          <p class="tipo">Asador restaurante</p>
+          <p class="sello">Único sabor criollo en España <span aria-hidden="true">🧉</span></p>
+          <p>Carnes elaboradas al estilo autóctono de la campiña argentina</p>
+          <p>Cabrito · Carnes argentinas · Lechón · Carnes gallegas · Pescados a la brasa</p>
+          <p class="destacar">Aparcacoches</p>
+          <p class="dir">C/ Petunias, 66 · Barcelona</p>
+        </article>
+
+        <article class="anuncio ad-vida">
+          <h3>Vida natural</h3>
+          <p class="tipo">Restaurante vegetariano</p>
+          <p>Cocina vegetariana con productos ecológicos de la región</p>
+          <p>Nuestras especialidades: sopas, ensaladas, pasta, pizzas y gran variedad de postres.</p>
+          <p class="dibujo" aria-hidden="true">🍆🧅🍅🫑🧄</p>
+          <p class="dir">C/ Constitución, 112 · Pontevedra</p>
+        </article>
+
+        <article class="anuncio ad-alpujarra">
+          <p class="tipo">Restaurante</p>
+          <h3>La Alpujarra</h3>
+          <p class="dibujo" aria-hidden="true">🐟🍋</p>
+          <ul>
+            <li>Pescaditos fritos</li>
+            <li>Pescados al horno y a la sal</li>
+            <li>Carnes rojas</li>
+          </ul>
+          <p class="dir">Pza. Granada, 4 · Granada<br>(Aparcacoches)</p>
+        </article>
+
+        <article class="anuncio ad-padel">
+          <h3>El Pádel</h3>
+          <p class="tipo">Cocina mediterránea</p>
+          <ul>
+            <li>Menú degustación</li>
+            <li>Pinchos</li>
+            <li>Tapas</li>
+            <li>Menús diarios para empresas</li>
+            <li>Salones para reuniones familiares y de negocios</li>
+          </ul>
+          <p class="dir"><em>Parking</em> a 50 metros<br>C/ Marquesa de Toledo, 5 (Segovia)</p>
+        </article>
+
+        <article class="anuncio ad-pepe">
+          <p class="dibujo" aria-hidden="true">🍴</p>
+          <h3>Casa Pepe</h3>
+          <p class="sello">Menú diario: 10 €</p>
+          <p>Pollo asado · Queso de cabrales · Chorizo a la sidra · Callos caseros · Fabada asturiana</p>
+          <p class="dir">C/ Infanta, 54 · Guadalajara</p>
+        </article>
+      </section>
+      </div>
+
+      <section aria-label="Preguntas">
+        <p class="lead"><b>Leer.</b> Lee estos anuncios de los restaurantes y después contesta a las preguntas.</p>
+        <p class="note">Atención: en algunas preguntas hay <b>más de una</b> respuesta correcta.</p>
+        <noscript><p class="note">Para contestar y corregir las preguntas hace falta activar JavaScript.</p></noscript>
+        <ol id="qs"></ol>
+        <div class="bar"><button class="boton" type="button" id="check">Corregir</button><button class="boton boton--fantasma" type="button" id="reset" hidden>Volver a empezar</button><span class="warn" id="warn" role="status"></span></div>
+        <div class="score" id="score" role="status" aria-live="polite"></div>
+        <p class="cite">Actividad basada en <i>Nuevo Español en marcha 1</i>, SGEL, p. 62.</p>
+      </section>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__inner">
+    <div><p>© 2020–2026 Lorena Riveira</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const R=["La Llama","La Estancia","Vida natural","La Alpujarra","El Pádel","Casa Pepe"];
+const Q=[
+ {t:"¿En qué estación de metro está el restaurante peruano?",o:["Ópera","Sol","Callao","Gran Vía"],a:["Sol"],why:"El anuncio de La Llama dice: «Detrás Hotel Sol, Metro Sol»."},
+ {t:"¿En qué restaurante podemos celebrar una reunión con nuestra familia o de negocios?",o:R,a:["El Pádel"],why:"El Pádel tiene «salones para reuniones familiares y de negocios»."},
+ {t:"¿Qué tipo de comida ofrece el restaurante Vida natural?",o:["Peruana","Argentina","Vegetariana","Asturiana"],a:["Vegetariana"],why:"Vida natural es un restaurante vegetariano, con productos ecológicos de la región."},
+ {t:"¿Dónde podemos comer carne argentina?",o:R,a:["La Estancia"],why:"La Estancia ofrece «carnes argentinas» al estilo de la campiña argentina."},
+ {t:"¿Dónde podemos comer tapas?",o:R,a:["El Pádel"],why:"El Pádel ofrece pinchos y tapas."},
+ {t:"¿Dónde podemos comer pescado?",o:R,a:["La Alpujarra","La Estancia"],why:"La Alpujarra tiene pescaditos fritos y pescados al horno y a la sal; La Estancia tiene «pescados a la brasa»."},
+ {t:"¿Qué restaurantes ofrecen aparcacoches?",o:R,a:["La Estancia","La Alpujarra"],why:"Los anuncios de La Estancia y La Alpujarra dicen «Aparcacoches». El Pádel solo tiene parking a 50 metros."},
+ {t:"¿Cuánto cuesta el menú en Casa Pepe?",o:["8 €","10 €","12 €","15 €"],a:["10 €"],why:"Casa Pepe: «Menú diario: 10 €»."},
+ {t:"¿Dónde podemos comer pizza?",o:R,a:["Vida natural"],why:"Entre las especialidades de Vida natural hay pizzas."},
+ {t:"¿Qué restaurante tiene platos asturianos?",o:R,a:["Casa Pepe"],why:"Casa Pepe tiene fabada asturiana, queso de Cabrales y chorizo a la sidra."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+$("qs").innerHTML=Q.map((q,i)=>`<li class="q" id="q${i}"><p><span class="n">${i+1}</span>${esc(q.t)}</p><div class="opts" role="group">${q.o.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></li>`).join("");
+let done=false;
+$("qs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||done)return;const multi=Q[+b.closest(".q").id.slice(1)].o===R;
+ if(!multi)b.parentNode.querySelectorAll(".chip").forEach(c=>c!==b&&c.setAttribute("aria-pressed","false"));
+ b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");$("warn").textContent="";});
+$("check").addEventListener("click",()=>{
+ const sel=Q.map((q,i)=>[...document.querySelectorAll(`#q${i} .chip[aria-pressed=true]`)].map(b=>b.dataset.v));
+ const empty=sel.map((s,i)=>s.length?0:i+1).filter(Boolean);
+ if(empty.length&&!$("warn").dataset.ok){$("warn").textContent=`Te falta responder: ${empty.join(", ")}. Pulsa «Corregir» otra vez para terminar igualmente.`;$("warn").dataset.ok=1;return;}
+ done=true;document.body.classList.add("done");let pts=0;
+ Q.forEach((q,i)=>{const s=sel[i],good=s.length===q.a.length&&s.every(v=>q.a.includes(v));if(good)pts++;
+  const li=$("q"+i);li.classList.add(good?"ok":"ko");
+  li.querySelectorAll(".chip").forEach(c=>{const v=c.dataset.v,p=s.includes(v),r=q.a.includes(v);c.disabled=true;if(p&&r)c.classList.add("right");else if(p)c.classList.add("wrong");else if(r)c.classList.add("missed");});
+  li.querySelector(".fb").innerHTML=`<span class="tag">${good?"Correcto":"Incorrecto"}</span>${good?"":"Respuesta: <b>"+esc(q.a.join(" y "))+"</b>. "}${esc(q.why)}`;});
+ const pct=Math.round(pts/Q.length*100),msg=pts===10?"¡Perfecto! ¡Enhorabuena!":pts>=8?"¡Muy bien!":pts>=5?"Bien, pero repasa las respuestas marcadas en rojo.":"Lee otra vez los anuncios y vuelve a intentarlo.";
+ $("score").innerHTML=`<div class="big">${pts} / ${Q.length}</div><p><b>${msg}</b></p><p style="font-size:15px;color:var(--mute)">Verde: correcto · Rojo tachado: incorrecto · Borde discontinuo: respuesta que faltaba.</p><div class="meter"><i></i></div>`;
+ $("score").classList.add("show");requestAnimationFrame(()=>requestAnimationFrame(()=>$("score").querySelector("i").style.width=pct+"%"));
+ $("check").hidden=true;$("reset").hidden=false;$("warn").textContent="";$("score").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("reset").addEventListener("click",()=>{done=false;document.body.classList.remove("done");delete $("warn").dataset.ok;
+ document.querySelectorAll(".q").forEach(li=>{li.classList.remove("ok","ko");li.querySelector(".fb").innerHTML="";});
+ document.querySelectorAll(".chip").forEach(c=>{c.disabled=false;c.className="chip";c.setAttribute("aria-pressed","false");});
+ $("score").classList.remove("show");$("check").hidden=false;$("reset").hidden=true;window.scrollTo({top:0,behavior:"smooth"});});
+}
+</script>
+</body>
+</html>

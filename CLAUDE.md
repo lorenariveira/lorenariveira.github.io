@@ -631,6 +631,21 @@ de México y la Patagonia, y «los Andes» por Machu Picchu. Las caras están en
 repite la cara que tenía. Por debajo de 24rem la rejilla pasa de tres columnas a
 dos: a 320 px «DESCUBRIMIENTOS» y «atracciones» no caben en un tercio.
 
+**`comidas-de-espana.html` no publica escaneos del libro.** Añadida el 30 de
+noviembre de 2026: comprensión lectora sobre seis anuncios de restaurantes de
+*Nuevo Español en marcha 1* (SGEL, p. 62). El archivo de Lorena traía los anuncios
+como seis JPG escaneados de la página, y Lorena decidió el mismo día rehacerlos en
+HTML con el mismo texto y emojis en lugar de los dibujos: el repositorio es público,
+y la excepción docente de la ley neerlandesa ampara el material dentro de un entorno
+cerrado de curso, no en una web abierta. **No vuelvas a meter imágenes escaneadas de
+libros de texto**, ni en esta actividad ni en otras: si llega una actividad con
+escaneos, se pregunta antes. A los anuncios se les quitaron los teléfonos y las
+webs, que no hacen falta para ninguna pregunta y podrían ser de negocios reales. Las
+diez preguntas, sus opciones y sus explicaciones son las del archivo de Lorena, sin
+tocar, y están comprobadas contra los escaneos. Sin el zoom del original, que ya no
+hace falta con el texto real: en móvil los anuncios van en una fila que se desliza y
+en ordenador se quedan fijos a la izquierda mientras se contestan las preguntas.
+
 ## Iconos
 
 Los seis iconos de `clases.html` van en línea en el HTML, con `stroke="currentColor"`
